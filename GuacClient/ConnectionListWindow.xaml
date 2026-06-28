@@ -1,0 +1,51 @@
+<Window x:Class="GuacClient.ConnectionListWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Connections" Width="400" Height="520"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <DockPanel Grid.Row="0" Margin="0,0,0,10">
+            <Button DockPanel.Dock="Right" Content="Logout" Click="Logout_Click"
+                    Padding="8,4" VerticalAlignment="Center"/>
+            <TextBlock Text="Remote Connections" FontSize="16" FontWeight="Bold"
+                       VerticalAlignment="Center"/>
+        </DockPanel>
+
+        <!-- Search -->
+        <TextBox Grid.Row="1" x:Name="SearchBox" Margin="0,0,0,8"
+                 TextChanged="SearchBox_TextChanged"/>
+
+        <!-- Connection list -->
+        <Grid Grid.Row="2">
+            <ListBox x:Name="ConnectionList"
+                     MouseDoubleClick="ConnectionList_DoubleClick"
+                     SelectionMode="Single">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Horizontal" Margin="4,2">
+                            <TextBlock Text="{Binding Protocol}" Width="40"
+                                       Foreground="Gray" FontSize="11"
+                                       VerticalAlignment="Center"/>
+                            <TextBlock Text="{Binding Name}" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+            <TextBlock x:Name="EmptyText" Foreground="Gray"
+                       HorizontalAlignment="Center" VerticalAlignment="Center"
+                       Visibility="Collapsed"/>
+        </Grid>
+
+        <Button Grid.Row="3" Content="Connect" Margin="0,8,0,0"
+                Click="Connect_Click" IsDefault="True" Padding="0,6"/>
+    </Grid>
+</Window>
